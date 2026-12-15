@@ -1,0 +1,88 @@
+name: inventario-local
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}
+      API_DB_USER: ${API_DB_USER:?Falta API_DB_USER}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Falta API_DB_PASSWORD}
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+      - ./db/01_inventario.sql:/docker-entrypoint-initdb.d/01_inventario.sql:ro
+    networks: [inventario]
+    healthcheck:
+      # Por TCP, espera al servidor definitivo y comprueba el rol y la tabla.
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$API_DB_PASSWORD" psql -h 127.0.0.1
+          -U "$$API_DB_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1
+          -c 'SELECT id FROM public.productos LIMIT 1' >/dev/null
+      interval: 5s
+      timeout: 4s
+      retries: 18
+      start_period: 15s
+
+  pgadmin:
+    image: dpage/pgadmin4:9.14
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Falta PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Falta PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_LISTEN_PORT: "8080"
+      PGADMIN_LISTEN_ADDRESS: "0.0.0.0"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+      PGADMIN_CONFIG_SHOW_GRAVATAR_IMAGE: "False"
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:8080"
+    volumes:
+      - datos_pgadmin:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [inventario]
+    healthcheck:
+      test: ["CMD", "/venv/bin/python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/misc/ping', timeout=3).close()"]
+      interval: 8s
+      timeout: 5s
+      retries: 18
+      start_period: 25s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ejecucion
+    image: inventario-backend:local
+    pull_policy: build
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${API_DB_USER}
+      PGPASSWORD: ${API_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./pruebas:/pruebas:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [inventario]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/salud', timeout=4).close()"]
+      interval: 8s
+      timeout: 6s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  datos_postgres:
+  datos_pgadmin:
+
+networks:
+  inventario:
+    driver: bridge

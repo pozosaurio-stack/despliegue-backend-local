@@ -1,0 +1,189 @@
+:root {
+  --texto: #162641;
+  --suave: #52637c;
+  --borde: #dfe5ef;
+  --azul: #2e51cd;
+  --rojo: #b53139;
+  --radio: 15px;
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background: #f4f7fb;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, fieldset { margin: 0; }
+[hidden] { display: none !important; }
+svg { width: 19px; height: 19px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.simbolos { position: absolute; width: 0; height: 0; }
+.ancho { width: min(1100px, 92%); margin-inline: auto; }
+.barra, .marca, .enlaces, a, #estado, .titulo, button, .resumen, .controles, .producto, .numeros, .pie {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header { background: white; border-bottom: 1px solid var(--borde); }
+.barra, .titulo { justify-content: space-between; }
+.barra { min-height: 74px; }
+.marca { font-size: 21px; font-weight: 720; letter-spacing: -.8px; }
+.marca span { background: var(--azul); color: white; padding: 7px; border-radius: 11px; display: flex; }
+.marca svg { width: 25px; height: 25px; }
+.enlaces { gap: 22px; font-size: 14px; }
+a { color: var(--azul); text-decoration: none; gap: 5px; font-weight: 600; }
+a:hover { text-decoration: underline; }
+#estado { gap: 8px; color: var(--suave); font-size: 13px; }
+#estado::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+#estado.conectado { color: #14755e; }
+#estado.conectado::before { background: #08a678; box-shadow: 0 0 0 4px #e3f7ef; }
+#estado.fallo { color: var(--rojo); }
+main { padding: 35px 0 55px; }
+h1, h2 { letter-spacing: -.035em; line-height: 1.2; }
+h1 { font-size: 33px; }
+h2 { font-size: 23px; }
+button, input, select {
+  border: 1px solid #d5ddea;
+  font: inherit;
+  font-size: 14px;
+  background: white;
+  color: var(--texto);
+  border-radius: 9px;
+  padding: 0 12px;
+  height: 41px;
+  min-width: 0;
+}
+button, select { cursor: pointer; }
+button { justify-content: center; gap: 7px; font-weight: 600; }
+button:hover, select:hover { background: #f5f7fd; }
+button:disabled { opacity: .6; cursor: wait; }
+.primario { background: var(--azul); border-color: transparent; color: white; padding-inline: 16px; box-shadow: 0 2px 4px #1f379121; }
+.primario:hover { background: #2440aa; }
+.primario.peligro { background: var(--rojo); }
+.primario.peligro:hover { background: #8d202b; }
+.icono { padding: 0; width: 41px; color: var(--suave); flex: none; }
+:focus-visible { outline: 3px solid #92adff; outline-offset: 2px; }
+.resumen, .panel { background: white; border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: 0 2px 4px #213b7105; }
+.resumen { margin: 24px 0; padding-block: 24px; gap: 0; }
+.resumen div { flex: 1; padding: 0 2.2% 0 calc(2.2% + 60px); position: relative; min-width: 0; }
+.resumen div + div { border-left: 1px solid var(--borde); }
+dt { font-size: 14px; color: var(--suave); }
+dt svg {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  padding: 11px;
+  border-radius: 13px;
+  color: var(--azul);
+  background: #edf2ff;
+}
+.resumen div:nth-child(2) svg { background: #f2edff; color: #7251cb; }
+.resumen div:nth-child(3) svg { background: #e2f7f1; color: #0b8067; }
+dd { font-weight: 680; font-size: 27px; letter-spacing: -.9px; overflow-wrap: anywhere; }
+dd.largo { font-size: 19px; }
+.controles { padding: 19px 23px; }
+.busqueda { position: relative; width: min(380px, 55%); margin-right: auto; }
+.busqueda svg { position: absolute; top: 11px; left: 12px; color: var(--suave); }
+.busqueda input { width: 100%; padding-left: 39px; }
+input::placeholder { color: #68788c; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: 14px 18px; border-block: 1px solid #e6ebf3; text-align: right; }
+thead { color: var(--suave); background: #f8fafd; font-size: 13px; }
+thead th { padding-block: 12px; }
+th { font-weight: 600; }
+td:first-child, th:first-child, th:nth-child(2) { text-align: left; }
+td:first-child, th:first-child { width: 7%; padding-left: 24px; }
+td:last-child, th:last-child { padding-right: 23px; }
+th:last-child { padding-right: 31px; }
+.id { color: var(--suave); font-size: 14px; }
+tbody tr:hover { background: #fafbfe; }
+.producto { gap: 13px; overflow-wrap: anywhere; }
+.producto svg { width: 38px; height: 38px; padding: 8px; background: #eff3fb; border-radius: 10px; color: #425da3; stroke-width: 1.6; }
+.agotado { display: inline-block; border-radius: 12px; padding: 3px 9px; font-size: 12px; color: #9d4018; font-weight: 600; background: #fff1e3; }
+.acciones { white-space: nowrap; width: 120px; }
+.acciones .icono, dialog .icono { display: inline-flex; border-color: transparent; background: transparent; width: 36px; height: 36px; vertical-align: middle; }
+.acciones svg { width: 17px; height: 17px; }
+.acciones .editar:hover, dialog .icono:hover { color: var(--azul); background: #edf2ff; }
+.acciones .eliminar:hover { color: var(--rojo); background: #fff0f2; }
+#cantidad { padding: 15px 24px; color: var(--suave); font-size: 13px; }
+#cantidad:empty, #aviso:empty { display: none; }
+#vacio { padding: 36px 18px; text-align: center; color: var(--suave); }
+[role="alert"] { padding: 13px; color: #972d35; border-radius: 9px; background: #fff0f0; font-size: 14px; }
+#error { margin: 0 23px 18px; }
+dialog { border: none; color: var(--texto); border-radius: var(--radio); width: min(440px, 93%); padding: 24px; box-shadow: 0 20px 90px #16264130; }
+dialog::backdrop { background: #101c386b; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+fieldset label { display: block; font-size: 14px; font-weight: 600; flex: 1; min-width: 0; margin-top: 18px; }
+fieldset input { display: block; width: 100%; margin-top: 7px; font-weight: 400; }
+.pie { justify-content: flex-end; margin-top: 25px; }
+dialog p { margin-top: 16px; overflow-wrap: anywhere; }
+#aviso {
+  position: fixed;
+  bottom: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #12334b;
+  border-radius: 10px;
+  padding: 13px 20px;
+  width: max-content;
+  max-width: 94%;
+  box-shadow: 0 6px 20px #16264120;
+}
+@media (max-width: 950px) {
+  td, th { padding-inline: 10px; }
+  .resumen div { padding-left: calc(2.2% + 48px); }
+  dt svg { width: 37px; height: 37px; padding: 8px; }
+  dt { font-size: 13px; }
+  dd { font-size: 22px; }
+}
+@media (max-width: 760px) {
+  .barra { min-height: 63px; }
+  .enlaces { gap: 14px; }
+  a span { display: none; }
+  .marca { font-size: 18px; gap: 7px; }
+  .marca svg { width: 21px; height: 21px; }
+  #estado { font-size: 12px; }
+  main { padding-top: 22px; }
+  h1 { font-size: 27px; }
+  .primario { font-size: 13px; padding-inline: 11px; gap: 4px; }
+  .resumen { margin: 18px 0; padding: 15px 0; align-items: stretch; }
+  .resumen div { padding: 0 11px; display: flex; flex-direction: column; justify-content: space-between; }
+  .resumen div:last-child { flex-grow: 1.35; }
+  dt { line-height: 1.25; font-size: 12px; }
+  dt svg { display: none; }
+  dd { font-size: 18px; margin-top: 6px; }
+  dd.largo { font-size: 14px; }
+  .controles { padding: 14px; flex-wrap: wrap; }
+  .busqueda { width: 100%; }
+  select { flex: 1; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody { display: block; }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    align-items: center;
+    position: relative;
+    padding: 15px;
+    gap: 12px 8px;
+    border-top: 1px solid var(--borde);
+  }
+  td, th, td:first-child, td:last-child { border: 0; padding: 0; text-align: left; }
+  td:first-child { grid-column: 1/-1; width: auto; font-size: 12px; }
+  .id::before { content: "ID "; }
+  th[scope="row"] { grid-column: 1/-1; margin-top: -9px; padding-right: 83px; }
+  .producto svg { display: none; }
+  td[data-etiqueta] { font-size: 14px; overflow-wrap: anywhere; }
+  td[data-etiqueta]::before { display: block; content: attr(data-etiqueta); font-size: 12px; color: var(--suave); margin-bottom: 3px; }
+  .acciones { position: absolute; top: 18px; right: 12px; width: auto; }
+  td[data-etiqueta="Stock"] { text-align: center; }
+  td[data-etiqueta="Valor total"] { text-align: right; }
+  #cantidad { border-top: 1px solid var(--borde); padding: 13px 15px; }
+}
+@media (max-width: 400px) {
+  .barra { flex-wrap: wrap; padding-block: 10px; }
+  .enlaces { font-size: 12px; gap: 10px; }
+  .resumen div { padding: 0 8px; }
+  h1 { font-size: 24px; }
+  dd { font-size: 16px; }
+  .titulo { flex-wrap: wrap; }
+}

@@ -1,0 +1,83 @@
+Extractos de construccion y arranque real en Docker Desktop, 14 de diciembre de 2026.
+Las lineas de descarga intermedias se omiten.
+
+$ docker build --progress plain -f Dockerfile.simple -t inventario-backend:simple .
+#8 24.78 [notice] To update, run: pip install --upgrade pip
+#8 DONE 25.6s
+
+#9 [5/5] COPY app/ ./app/
+#9 DONE 0.2s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 4.2s done
+#10 exporting manifest sha256:dc175aca00fd0d0f5d7f203734d8fe06c060419a197a60d5ef1142f24060ea9c 0.0s done
+#10 exporting config sha256:fbe1da85206571d1281b24ca8c76c09250260d8b4cea2030e096488c5fb50a86 0.0s done
+#10 exporting attestation manifest sha256:a6244906a934fa66affa4ffba9c695695386aaa2b134ed01530c397c5324e1c6
+#10 exporting attestation manifest sha256:a6244906a934fa66affa4ffba9c695695386aaa2b134ed01530c397c5324e1c6 0.0s done
+#10 exporting manifest list sha256:81783f928138d7b50129fca05802f142e30227ffc80c8a62b33ecf6f478985fe 0.0s done
+#10 naming to docker.io/library/inventario-backend:simple done
+#10 unpacking to docker.io/library/inventario-backend:simple
+#10 unpacking to docker.io/library/inventario-backend:simple 49.2s done
+#10 DONE 53.9s
+
+$ docker compose up --build -d --wait --wait-timeout 240
+#12 DONE 36.2s
+
+#13 [ejecucion 3/4] COPY --from=construccion /opt/venv /opt/venv
+#13 DONE 1.2s
+
+#14 [ejecucion 4/4] COPY app/ ./app/
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 3.6s done
+#15 exporting manifest sha256:d5533bb7ed5a8ffbc802e3fbe837808b9fa2766813a074c87b6bdedeecf42855 0.0s done
+#15 exporting config sha256:b8c8cf75766fdf9e9e027d3afc82ef099b69826f657f88b53d52253c698921c5 0.0s done
+#15 exporting attestation manifest sha256:c626f61b0d4369057b0142231d5448aa0f12287816cf5ca8dd750e653a338d7b
+#15 exporting attestation manifest sha256:c626f61b0d4369057b0142231d5448aa0f12287816cf5ca8dd750e653a338d7b 0.0s done
+#15 exporting manifest list sha256:363f3b1a12acf8cf153f8f0e8e630fba5d49e9b8acbf10006e20f28f92c46700 0.0s done
+#15 naming to docker.io/library/inventario-backend:local done
+#15 unpacking to docker.io/library/inventario-backend:local
+#15 unpacking to docker.io/library/inventario-backend:local 4.3s done
+#15 DONE 8.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.2s
+ Image inventario-backend:local Built
+ Network inventario-local_inventario Creating
+ Volume inventario-local_datos_pgadmin Creating
+ Volume inventario-local_datos_postgres Creating
+ Volume inventario-local_datos_postgres Creating
+ Network inventario-local_inventario Creating
+ Volume inventario-local_datos_pgadmin Creating
+ Volume inventario-local_datos_postgres Created
+ Volume inventario-local_datos_postgres Created
+ Volume inventario-local_datos_pgadmin Created
+ Volume inventario-local_datos_pgadmin Created
+ Network inventario-local_inventario Created
+ Network inventario-local_inventario Created
+ Container inventario-local-postgres-1 Creating
+ Container inventario-local-postgres-1 Created
+ Container inventario-local-pgadmin-1 Creating
+ Container inventario-local-backend-1 Creating
+ Container inventario-local-backend-1 Created
+ Container inventario-local-pgadmin-1 Created
+ Container inventario-local-postgres-1 Starting
+ Container inventario-local-postgres-1 Started
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-pgadmin-1 Starting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-backend-1 Starting
+ Container inventario-local-pgadmin-1 Started
+ Container inventario-local-backend-1 Started
+ Container inventario-local-pgadmin-1 Waiting
+ Container inventario-local-backend-1 Waiting
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-backend-1 Healthy
+ Container inventario-local-pgadmin-1 Healthy
+

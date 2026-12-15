@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos · Inventario</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e51cd'/%3E%3Cpath d='M16 5 26 10.5V21.5L16 27 6 21.5V10.5ZM6 10.5 16 16 26 10.5M16 16V27' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <!-- Los íconos se incluyen aquí para que la interfaz funcione sin internet. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="simbolos">
+    <symbol id="caja" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v3"/>
+    </symbol>
+    <symbol id="capas" viewBox="0 0 24 24">
+      <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+    </symbol>
+    <symbol id="dinero" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+      <circle cx="12" cy="12" r="3"/><path d="M5.5 12h.2m12.6 0h.2"/>
+    </symbol>
+    <symbol id="codigo" viewBox="0 0 24 24">
+      <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+    </symbol>
+    <symbol id="mas" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="lupa" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="recargar" viewBox="0 0 24 24">
+      <path d="M20.8 10a9 9 0 1 0-1.1 7M21 4v6h-6"/>
+    </symbol>
+    <symbol id="lapiz" viewBox="0 0 24 24">
+      <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/>
+    </symbol>
+    <symbol id="papelera" viewBox="0 0 24 24">
+      <path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/>
+    </symbol>
+    <symbol id="teclado" viewBox="0 0 24 24">
+      <rect x="1.5" y="5" width="21" height="14" rx="2"/>
+      <path d="M5 9h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M5 12h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M8 15.4h8"/>
+    </symbol>
+    <symbol id="mouse" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>
+    </symbol>
+    <symbol id="monitor" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+    </symbol>
+    <symbol id="usb" viewBox="0 0 24 24">
+      <rect x="2" y="10" width="20" height="10" rx="2"/>
+      <path d="M12 10V7h6m0-2h4v4h-4zM5.5 15h2m3.5 0h2m3.5 0h2"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="ancho barra">
+      <div class="marca"><span><svg aria-hidden="true"><use href="#caja"/></svg></span>Inventario</div>
+      <div class="enlaces">
+        <span id="estado" role="status">Conectando…</span>
+        <a href="/docs" target="_blank" rel="noopener" title="Abrir Swagger en otra pestaña">
+          <svg aria-hidden="true"><use href="#codigo"/></svg>
+          <span>Documentación</span> API
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="ancho">
+    <div class="titulo">
+      <h1>Productos</h1>
+      <button class="primario" id="nuevo" disabled>
+        <svg aria-hidden="true"><use href="#mas"/></svg>Nuevo producto
+      </button>
+    </div>
+    <dl class="resumen" aria-label="Resumen de todo el inventario">
+      <div>
+        <dt><svg aria-hidden="true"><use href="#caja"/></svg>Productos registrados</dt>
+        <dd id="total">—</dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true"><use href="#capas"/></svg>Unidades en stock</dt>
+        <dd id="unidades">—</dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true"><use href="#dinero"/></svg>Valor del inventario</dt>
+        <dd id="valor">—</dd>
+      </div>
+    </dl>
+
+    <section class="panel" aria-label="Listado de productos">
+      <div class="controles">
+        <label class="busqueda">
+          <svg aria-hidden="true"><use href="#lupa"/></svg>
+          <input type="search" id="buscar" placeholder="Buscar por nombre o ID" aria-label="Buscar por nombre o ID">
+        </label>
+        <select id="filtro" aria-label="Filtrar por existencias">
+          <option value="todos">Todos los productos</option>
+          <option value="disponibles">Con stock</option>
+          <option value="agotados">Agotados</option>
+        </select>
+        <button class="icono" id="actualizar" title="Actualizar inventario" aria-label="Actualizar inventario">
+          <svg aria-hidden="true"><use href="#recargar"/></svg>
+        </button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <table aria-label="Productos del inventario">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Precio unitario</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Valor total</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <p id="vacio">Cargando inventario…</p>
+      <div id="cantidad" role="status"></div>
+    </section>
+    <noscript>Activa JavaScript para consultar el inventario.</noscript>
+  </main>
+  <template id="fila">
+    <tr>
+      <td class="id"></td>
+      <th scope="row">
+        <div class="producto"><svg aria-hidden="true"><use/></svg><span></span></div>
+      </th>
+      <td data-etiqueta="Precio unitario"></td>
+      <td data-etiqueta="Stock"><span></span></td>
+      <td data-etiqueta="Valor total"></td>
+      <td class="acciones">
+        <button class="icono editar" title="Editar"><svg aria-hidden="true"><use href="#lapiz"/></svg></button>
+        <button class="icono eliminar" title="Eliminar"><svg aria-hidden="true"><use href="#papelera"/></svg></button>
+      </td>
+    </tr>
+  </template>
+
+  <dialog id="ventana" aria-labelledby="encabezado">
+    <form id="formulario">
+      <div class="titulo">
+        <h2 id="encabezado">Nuevo producto</h2>
+        <button class="icono" type="button" id="salir" aria-label="Cerrar">
+          <svg aria-hidden="true"><use href="#cerrar"/></svg>
+        </button>
+      </div>
+      <fieldset id="campos">
+        <label>Nombre del producto
+          <input id="nombre" type="text" maxlength="100" required placeholder="Ej. Teclado mecánico" pattern=".*\S.*" title="Ingresa al menos un carácter que no sea un espacio.">
+        </label>
+        <div class="numeros">
+          <label>Precio (USD)
+            <input id="precio" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" required placeholder="0.00">
+          </label>
+          <label>Stock
+            <input id="stock" type="number" min="0" max="1000000" step="1" inputmode="numeric" required placeholder="0">
+          </label>
+        </div>
+      </fieldset>
+      <p id="confirmacion" hidden>¿Deseas eliminar <strong></strong> del inventario? Esta acción es permanente.</p>
+      <p id="error-formulario" role="alert" hidden></p>
+      <div class="pie">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button type="submit" class="primario" id="guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="aviso" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Inventario local",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "inventario",
+      "Username": "postgres",
+      "ConnectionParameters": {
+        "sslmode": "prefer",
+        "connect_timeout": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+Comprobacion Docker del despliegue backend local
+Fecha: 2026-12-14T22:22:42-05:00
+Zona horaria: America/Guayaquil
+
+$ docker version --format Cliente={{.Client.Version}} Servidor={{.Server.Version}} Plataforma={{.Server.Os}}/{{.Server.Arch}}
+Cliente=29.9.2 Servidor=29.9.2 Plataforma=linux/amd64
+
+$ docker compose version
+Docker Compose version v5.6.1
+
+$ docker compose config --services
+postgres
+backend
+pgadmin
+
+$ docker compose config --volumes
+datos_postgres
+datos_pgadmin
+
+$ docker compose config --networks
+inventario
+
+$ docker image ls inventario-backend
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+inventario-backend:local    363f3b1a12ac        235MB         56.2MB   U
+inventario-backend:simple   81783f928138       1.52GB          391MB
+
+Tamanos reportados por docker image inspect (.Size), despues de completar ambas construcciones:
+[
+  {
+    "imagen": "inventario-backend:simple",
+    "id": "sha256:81783f928138d7b50129fca05802f142e30227ffc80c8a62b33ecf6f478985fe",
+    "bytes": 1516058737,
+    "MiB": 1445.83,
+    "plataforma": "linux/amd64"
+  },
+  {
+    "imagen": "inventario-backend:local",
+    "id": "sha256:363f3b1a12acf8cf153f8f0e8e630fba5d49e9b8acbf10006e20f28f92c46700",
+    "bytes": 235042246,
+    "MiB": 224.15,
+    "plataforma": "linux/amd64"
+  }
+]
+Reduccion porcentual: 84.5
+La comparacion combina la copia selectiva por etapas y el cambio de base completa a slim.

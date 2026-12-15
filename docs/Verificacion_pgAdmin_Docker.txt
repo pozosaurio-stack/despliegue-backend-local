@@ -1,0 +1,14 @@
+Verificacion real de pgAdmin y PostgreSQL en Docker Compose
+Fecha: 2026-12-14T22:25:08-05:00
+Zona horaria: America/Guayaquil
+Comando: python pruebas/verificar_pgadmin.py
+
+[OK] pgAdmin responde por HTTP en el puerto local configurado.
+[OK] Inicio de sesion en pgAdmin con autenticacion y CSRF.
+[OK] pgAdmin conecta realmente a PostgreSQL por postgres:5432.
+Version numerica PostgreSQL informada por pgAdmin: 170012
+[OK] Query Tool de pgAdmin ejecuto SELECT sobre public.productos.
+SQL ejecutado: SELECT json_build_object('base', current_database(), 'usuario', current_user, 'productos', COUNT(*), 'unidades', COALESCE(SUM(stock), 0), 'valor', COALESCE(SUM(precio * stock), 0))::text AS resultado FROM public.productos;
+Resultado: {"base": "inventario", "productos": 4, "unidades": 42, "usuario": "postgres", "valor": 1859.8}
+La consulta fue enviada por HTTP al panel; PostgreSQL fue consultado por pgAdmin.
+[OK] Se cerraron las conexiones de prueba; no se modificaron productos ni se guardaron claves.

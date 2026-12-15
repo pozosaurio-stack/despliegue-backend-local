@@ -1,0 +1,10 @@
+[OK] pgAdmin responde por HTTP
+[OK] Backend conectado a PostgreSQL
+[OK] POST 201 crea un producto
+[OK] GET 200 lista el producto creado
+[OK] GET 200 consulta por ID
+[OK] PUT 200 actualiza los datos
+[OK] PostgreSQL conserva los cambios de la API
+[OK] HTTP 422 rechaza tres entradas inválidas sin modificar el registro
+[OK] DELETE 204 elimina el producto y GET devuelve 404
+Pruebas completadas. Se eliminó únicamente el producto temporal.

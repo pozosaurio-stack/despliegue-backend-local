@@ -1,0 +1,115 @@
+[OK] Registro temporal creado: id=6, nombre=Persistencia Docker 60e5a6f8
+ Container inventario-local-pgadmin-1 Stopping
+ Container inventario-local-backend-1 Stopping
+ Container inventario-local-backend-1 Stopped
+ Container inventario-local-backend-1 Removing
+ Container inventario-local-backend-1 Removed
+ Container inventario-local-pgadmin-1 Stopped
+ Container inventario-local-pgadmin-1 Removing
+ Container inventario-local-pgadmin-1 Removed
+ Container inventario-local-postgres-1 Stopping
+ Container inventario-local-postgres-1 Stopped
+ Container inventario-local-postgres-1 Removing
+ Container inventario-local-postgres-1 Removed
+ Network inventario-local_inventario Removing
+ Network inventario-local_inventario Removed
+ Image inventario-backend:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 622B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 850B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#3 DONE 1.7s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-bookworm
+#4 DONE 1.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 120B 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 276B 0.0s done
+#6 DONE 0.1s
+
+#7 [ejecucion 1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.2s done
+#7 DONE 0.2s
+
+#8 [construccion 1/4] FROM docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#8 resolve docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 0.2s done
+#8 DONE 0.2s
+
+#9 [construccion 3/4] COPY requirements.txt .
+#9 CACHED
+
+#10 [construccion 4/4] RUN python -m venv --without-pip /opt/venv     && python -m pip --python /opt/venv install --no-cache-dir --no-compile        --only-binary=:all: -r requirements.txt     && /opt/venv/bin/python -c "import fastapi, fastapi_offline, psycopg, uvicorn"
+#10 CACHED
+
+#11 [ejecucion 3/4] COPY --from=construccion /opt/venv /opt/venv
+#11 CACHED
+
+#12 [ejecucion 2/4] WORKDIR /servicio
+#12 CACHED
+
+#13 [construccion 2/4] WORKDIR /build
+#13 CACHED
+
+#14 [ejecucion 4/4] COPY app/ ./app/
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:d5533bb7ed5a8ffbc802e3fbe837808b9fa2766813a074c87b6bdedeecf42855 0.1s done
+#15 exporting config sha256:b8c8cf75766fdf9e9e027d3afc82ef099b69826f657f88b53d52253c698921c5
+#15 exporting config sha256:b8c8cf75766fdf9e9e027d3afc82ef099b69826f657f88b53d52253c698921c5 0.1s done
+#15 exporting attestation manifest sha256:797d745e5d75c2fbec8a9a50ebaae1fa36ce45a92a689dc0897d823c0660de8d
+#15 exporting attestation manifest sha256:797d745e5d75c2fbec8a9a50ebaae1fa36ce45a92a689dc0897d823c0660de8d 0.1s done
+#15 exporting manifest list sha256:9262202b17ab515cb18618235b9120923778619e5b3a9fc5e9d71a802a2c9b71 0.1s done
+#15 naming to docker.io/library/inventario-backend:local
+#15 naming to docker.io/library/inventario-backend:local 0.1s done
+#15 unpacking to docker.io/library/inventario-backend:local 0.1s done
+#15 DONE 1.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.1s
+ Image inventario-backend:local Built
+ Network inventario-local_inventario Creating
+ Network inventario-local_inventario Creating
+ Network inventario-local_inventario Created
+ Network inventario-local_inventario Created
+ Container inventario-local-postgres-1 Creating
+ Container inventario-local-postgres-1 Created
+ Container inventario-local-pgadmin-1 Creating
+ Container inventario-local-backend-1 Creating
+ Container inventario-local-backend-1 Created
+ Container inventario-local-pgadmin-1 Created
+ Container inventario-local-postgres-1 Starting
+ Container inventario-local-postgres-1 Started
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-pgadmin-1 Starting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-backend-1 Starting
+ Container inventario-local-pgadmin-1 Started
+ Container inventario-local-backend-1 Started
+ Container inventario-local-backend-1 Waiting
+ Container inventario-local-postgres-1 Waiting
+ Container inventario-local-pgadmin-1 Waiting
+ Container inventario-local-postgres-1 Healthy
+ Container inventario-local-backend-1 Healthy
+ Container inventario-local-pgadmin-1 Healthy
+[OK] PostgreSQL recreado: 40951168921d3a883f9e976d997e04358477881f0b5287de25d5d4348d950518 -> 5cabe41fee850d7a0e9e9e6098f2adfc5b8f990166145a8adda783a3ba5d34e5
+[OK] El mismo ID, nombre, precio y stock permanecen en el volumen.
+{"id":6,"nombre":"Persistencia Docker 60e5a6f8","precio":3.25,"stock":1}
+NAME                          IMAGE                      COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+inventario-local-backend-1    inventario-backend:local   "python -m uvicorn a…"   backend    About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+inventario-local-pgadmin-1    dpage/pgadmin4:9.14        "/entrypoint.sh"         pgadmin    About a minute ago   Up About a minute (healthy)   127.0.0.1:5050->8080/tcp
+inventario-local-postgres-1   postgres:17-bookworm       "docker-entrypoint.s…"   postgres   About a minute ago   Up About a minute (healthy)   5432/tcp
+[OK] Eliminado únicamente el registro temporal de esta prueba.

@@ -1,0 +1,7 @@
+NAME                          IMAGE                      COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+inventario-local-backend-1    inventario-backend:local   "python -m uvicorn a…"   backend    4 minutes ago   Up 3 minutes (healthy)   127.0.0.1:8000->8000/tcp
+inventario-local-pgadmin-1    dpage/pgadmin4:9.14        "/entrypoint.sh"         pgadmin    4 minutes ago   Up 3 minutes (healthy)   127.0.0.1:5050->8080/tcp
+inventario-local-postgres-1   postgres:17-bookworm       "docker-entrypoint.s…"   postgres   4 minutes ago   Up 4 minutes (healthy)   5432/tcp
+inventario-local_datos_postgres driver=local
+inventario-local_datos_pgadmin driver=local
+inventario-local_inventario driver=bridge contenedores=3

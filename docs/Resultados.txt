@@ -1,0 +1,53 @@
+Validación de Docker Compose sin iniciar contenedores
+Docker Compose version v2.40.3
+Servicios: backend pgadmin postgres
+Volúmenes: datos_pgadmin datos_postgres
+Red: inventario
+
+Ejecución nativa de los servicios en este equipo de prueba
+PostgreSQL 17.12
+Python 3.12.16 · FastAPI 0.141.1
+pgAdmin 4 9.14
+
+[OK] pgAdmin responde por HTTP
+[OK] Backend conectado a PostgreSQL
+[OK] POST 201 crea un producto
+[OK] GET 200 lista el producto creado
+[OK] GET 200 consulta por ID
+[OK] PUT 200 actualiza los datos
+[OK] PostgreSQL conserva los cambios de la API
+[OK] HTTP 422 rechaza tres entradas inválidas sin modificar el registro
+[OK] DELETE 204 elimina el producto y GET devuelve 404
+Pruebas completadas. Se eliminó únicamente el producto temporal.
+
+ id |         nombre         | precio | stock | valor_total
+----+------------------------+--------+-------+-------------
+  1 | Teclado mecánico       |  58.90 |    12 |      706.80
+  2 | Mouse inalámbrico      |  18.50 |    26 |      481.00
+  3 | Monitor de 24 pulgadas | 168.00 |     4 |      672.00
+  4 | Hub USB-C              |  24.75 |     0 |        0.00
+(4 rows)
+
+ productos | unidades |  valor
+-----------+----------+---------
+         4 |       42 | 1859.80
+(1 row)
+
+
+Navegador: alta, edición, recarga, baja, búsqueda, filtro y ancho móvil OK
+Swagger UI: seis operaciones cargadas desde el servidor local, sin peticiones externas.
+
+Registro temporal antes de reiniciar PostgreSQL
+ id |         nombre         | precio | stock
+----+------------------------+--------+-------
+  8 | Prueba de persistencia |   3.25 |     1
+(1 row)
+
+waiting for server to shut down.... done
+server stopped
+GET /salud durante la parada: HTTP 503
+waiting for server to start.... done
+server started
+Mismo registro consultado por la API después del reinicio
+{'id': 8, 'nombre': 'Prueba de persistencia', 'precio': 3.25, 'stock': 1}
+Comprobación finalizada. Se eliminó el registro temporal.
